@@ -29,7 +29,7 @@ main{max-width:1210px;margin:auto;padding:38px 32px 28px}.shell{display:grid;gri
 .card h2{font:500 37px/1.14 var(--serif);margin:0 0 5px;letter-spacing:-.04em}
 .sub{font-size:14px;color:var(--muted);margin:0 0 22px;line-height:1.5}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 14px}.field{min-width:0}.full{grid-column:1/-1}
-label{display:block;color:var(--text);font-weight:500;font-size:13px;margin:0 0 8px}
+label{display:block;color:var(--text);font-weight:500;font-size:13px;margin:0 0 8px}.required-mark{color:var(--goldLight);font-weight:600}
 input,select,textarea{width:100%;min-height:47px;border-radius:2px;border:1px solid #69533b;padding:10px 12px;background:#100e0c;color:var(--text);outline:none;min-width:0;font-size:15px}
 input:focus,select:focus,textarea:focus{border-color:var(--goldLight);box-shadow:0 0 0 2px #d3a46825}
 input::placeholder,textarea::placeholder{color:#a89a89}textarea{min-height:65px;resize:vertical}
@@ -56,8 +56,8 @@ footer{margin-top:30px;color:#b9ac9a;font-size:12px;text-align:center}
 <div class="field"><label for="time">Preferred time</label><input type="time" id="time" name="time" required></div>
 <div class="field"><label for="guests">Number of guests</label><input type="number" id="guests" name="guests" min="1" max="1000" step="1" value="2" inputmode="numeric" required></div>
 <div class="field"><label for="occasion">Occasion (optional)</label><select id="occasion" name="occasion"><option value="">Select occasion</option><option>Casual dining</option><option>Birthday</option><option>Anniversary</option><option>Group celebration</option><option>Corporate outing</option><option>Other</option></select></div>
-<div class="field full"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Full name" maxlength="100" required></div>
-<div class="field full"><label for="phone">Contact number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Mobile number" maxlength="24" required></div>
+<div class="field full"><label for="name">Your name <span class="required-mark" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" placeholder="Full name" maxlength="100" required></div>
+<div class="field full"><label for="phone">Mobile number <span class="required-mark" aria-hidden="true">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Mobile number" maxlength="24" required></div>
 <div class="field full"><label for="notes">Special requests (optional)</label><textarea id="notes" name="notes" placeholder="Anything else we should know?" maxlength="300"></textarea></div>
 </div>
 <button class="action" type="submit">Request via WhatsApp</button>
@@ -82,9 +82,9 @@ form.addEventListener('submit',function(e){
 e.preventDefault();error.hidden=true;status.hidden=true;
 const v=Object.fromEntries(new FormData(form));const n=istNow(); const current=n.hour+':'+n.minute;
 if(!v.date||v.date<today()||(v.date===today()&&v.time<=current)){fail('Please choose a future date and time.');return;}
+if(!v.name.trim()){fail('Please enter your name.');document.getElementById('name').focus();return;}
 const digits=v.phone.replace(/\D/g,'');
-if(digits.length<10||digits.length>15){fail('Please enter a valid contact number.');return;}
-if(!v.name.trim()){fail('Please enter your name.');return;}
+if(!/^\+?[\d\s().-]+$/.test(v.phone.trim())||digits.length<10||digits.length>15){fail('Please enter a valid mobile number.');document.getElementById('phone').focus();return;}
 const guests=Number(v.guests);if(!Number.isInteger(guests)||guests<1||guests>1000){fail('Please enter a valid number of guests.');return;}
 const displayDate=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v.date+'T00:00:00Z'));
 const [hh,mm]=v.time.split(':').map(Number);const displayTime=(hh%12||12)+':'+String(mm).padStart(2,'0')+' '+(hh<12?'AM':'PM')+' IST';
