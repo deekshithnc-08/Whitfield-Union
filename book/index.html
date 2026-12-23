@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121c18">
+<meta name="description" content="Request a table at Whitefield Union. Choose your date, time and party size, then send your request on WhatsApp.">
+<title>Book a table · Whitefield Union</title>
+<style>
+:root{color-scheme:dark;--bg:#111c18;--surface:#1c2923;--line:#405247;--text:#f6f2e8;--muted:#c0cbbe;--green:#d6e6a8;--ink:#19261d}
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}main{max-width:1100px;margin:auto;padding:40px 28px 28px}.top{display:flex;align-items:center;gap:14px;margin-bottom:56px}.mark{border:1px solid #bdbd87;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;color:var(--green);font-size:20px;letter-spacing:-4px;padding-right:4px}.brand{font-size:15px;font-weight:700;letter-spacing:.17em;line-height:1.2}.shell{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}.intro{padding-top:43px}.intro .overline{color:var(--green);font-size:14px;text-transform:uppercase;letter-spacing:.15em;font-weight:650}.intro h1{font:normal clamp(46px,6.5vw,84px)/.98 Georgia,serif;letter-spacing:-.05em;margin:22px 0}.intro h1 em{color:var(--green);font-weight:400}.intro p{font-size:18px;line-height:1.6;color:var(--muted);max-width:360px}.info{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;font-size:14px;color:var(--muted);line-height:1.6}.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 25px 70px #0003}.card h2{font-size:25px;margin:0 0 7px;letter-spacing:-.04em}.sub{font-size:15px;color:var(--muted);margin:0 0 25px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}.field{min-width:0}.full{grid-column:1/-1}label{display:block;color:var(--text);font-weight:600;font-size:14px;margin:0 0 8px}input,select,textarea{width:100%;min-height:49px;border-radius:10px;border:1px solid #526454;padding:11px 12px;background:#13201a;color:var(--text);outline:none;min-width:0}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #d6e6a81e}input::placeholder,textarea::placeholder{color:#a1b2a2}textarea{min-height:77px;resize:vertical}.action{width:100%;border:0;color:var(--ink);background:var(--green);padding:15px;border-radius:12px;display:flex;justify-content:center;align-items:center;gap:9px;font-weight:750;font-size:16px;margin-top:23px;min-height:54px}.action:hover{background:#e3efc2}.action:focus-visible{outline:3px solid white;outline-offset:3px}.hint{font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0 0;text-align:center}.error{color:#ffd1c5;font-size:14px;margin:10px 0 0;line-height:1.5}.message{margin-top:15px;background:#111c18;border:1px solid var(--line);padding:13px;border-radius:10px;font-size:14px;line-height:1.5}.message a{color:var(--green);font-weight:700}footer{margin-top:45px;color:#a9b9ab;font-size:13px;text-align:center}
+@media(max-width:750px){main{padding:22px 17px 24px}.top{margin-bottom:23px}.shell{display:flex;flex-direction:column;gap:24px}.intro{padding:0;width:100%}.intro h1{font-size:46px;margin:12px 0}.intro p{font-size:16px;line-height:1.45;margin:9px 0;max-width:none}.info{display:none}.card{padding:22px 17px;width:100%;border-radius:18px}.grid{gap:16px 11px}.card h2{font-size:23px}.sub{margin-bottom:20px}footer{margin-top:24px}}
+@media(max-width:350px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="mark" aria-hidden="true">WU</div><div class="brand">WHITEFIELD<br>UNION</div></header>
+<div class="shell">
+<section class="intro"><div class="overline">Table reservations</div><h1>Good company.<br><em>Great evenings.</em></h1><p>Planning a catch-up, a celebration or a night out? Let us know when you're coming.</p><div class="info">Your table request will be sent directly to Whitefield Union on WhatsApp. Our team will confirm availability with you.</div></section>
+<section class="card" aria-labelledby="booking-title">
+<h2 id="booking-title">Request a table</h2><p class="sub">Tell us a little about your visit.</p>
+<form id="booking">
+<div class="grid">
+<div class="field"><label for="date">Visit date</label><input type="date" id="date" name="date" required></div>
+<div class="field"><label for="time">Preferred time</label><input type="time" id="time" name="time" required></div>
+<div class="field"><label for="guests">Number of guests</label><input type="number" id="guests" name="guests" min="1" max="1000" step="1" value="2" inputmode="numeric" required></div>
+<div class="field"><label for="occasion">Occasion (optional)</label><select id="occasion" name="occasion"><option value="">Select occasion</option><option>Casual dining</option><option>Birthday</option><option>Anniversary</option><option>Group celebration</option><option>Corporate outing</option><option>Other</option></select></div>
+<div class="field full"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Full name" maxlength="100" required></div>
+<div class="field full"><label for="phone">Contact number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Mobile number" maxlength="24" required></div>
+<div class="field full"><label for="notes">Special requests (optional)</label><textarea id="notes" name="notes" placeholder="Anything else we should know?" maxlength="300"></textarea></div>
+</div>
+<button class="action" type="submit"><span aria-hidden="true">◉</span> Request via WhatsApp</button>
+<p class="hint">Review and send the message in WhatsApp. Your reservation is subject to confirmation and availability. Your details will be shared with the venue for this request.</p>
+<p class="error" id="error" role="alert" hidden></p>
+<div class="message" id="message" role="status" hidden>WhatsApp will open with your reservation details. Send the message to complete your request. <a id="retry" href="#">Open WhatsApp again</a>.</div>
+</form>
+</section>
+</div>
+<footer>Powered by myPAL Pulze</footer>
+</main>
+<script>
+(function(){
+const phoneNumber='919606904665';
+const form=document.getElementById('booking'), date=document.getElementById('date'), time=document.getElementById('time'), error=document.getElementById('error'), status=document.getElementById('message');
+const istNow=()=>{const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return Object.fromEntries(parts.map(p=>[p.type,p.value]));};
+const today=()=>{const p=istNow();return p.year+'-'+p.month+'-'+p.day};
+date.min=today(); date.value=today();
+function fail(message){error.textContent=message;error.hidden=false;status.hidden=true;}
+form.addEventListener('input',()=>{error.hidden=true;status.hidden=true;});
+form.addEventListener('submit',function(e){
+e.preventDefault();error.hidden=true;status.hidden=true;
+const v=Object.fromEntries(new FormData(form));const n=istNow(); const current=n.hour+':'+n.minute;
+if(!v.date||v.date<today()||(v.date===today()&&v.time<=current)){fail('Please choose a future date and time.');return;}
+const digits=v.phone.replace(/\D/g,'');
+if(digits.length<10||digits.length>15){fail('Please enter a valid contact number.');return;}
+if(!v.name.trim()){fail('Please enter your name.');return;}
+const guests=Number(v.guests);if(!Number.isInteger(guests)||guests<1||guests>1000){fail('Please enter a valid number of guests.');return;}
+const displayDate=new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(v.date+'T00:00:00Z'));
+const [hh,mm]=v.time.split(':').map(Number);const displayTime=(hh%12||12)+':'+String(mm).padStart(2,'0')+' '+(hh<12?'AM':'PM')+' IST';
+const params=new URLSearchParams(location.search);
+const tag=key=>(params.get(key)||'').replace(/[\r\n]/g,' ').slice(0,80);
+const source=tag('utm_source')||tag('source')||'Booking link';
+const lines=['Hello Whitefield Union! I would like to request a table.','','Name: '+v.name.trim(),'Contact: '+v.phone.trim(),'Date: '+displayDate,'Preferred time: '+displayTime,'Guests: '+guests];
+if(v.occasion)lines.push('Occasion: '+v.occasion);
+if(v.notes.trim())lines.push('Special requests: '+v.notes.trim());
+lines.push('','Source: '+source);if(tag('utm_campaign'))lines.push('Campaign: '+tag('utm_campaign'));
+lines.push('Please confirm availability. Thank you!');
+const link='https://wa.me/'+phoneNumber+'?text='+encodeURIComponent(lines.join('\n'));
+document.getElementById('retry').href=link;
+status.hidden=false;window.location.assign(link);
+});
+})();
+</script>
+</body>
+</html>
